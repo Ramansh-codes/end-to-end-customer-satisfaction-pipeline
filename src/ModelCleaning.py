@@ -10,7 +10,7 @@ class DataStrategy(ABC):
     def handle_data(self, data: pd.DataFrame)-> Union[pd.DataFrame,pd.Series]:
         pass
 
-class  DataPreprocessStrategy(DataStrategy):
+class DataPreprocessStrategy(DataStrategy):
 
     def handle_data(self, data: pd.DataFrame)-> Union[pd.DataFrame,pd.Series]:
 

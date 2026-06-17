@@ -5,7 +5,7 @@ import pandas as pd
 from src.ModelCleaning import (
     DataCleaning,
     DataDivideStrategy,
-    DatapreprocessStrategy,
+    DataPreprocessStrategy,
 )
 
 from typing_extensions import Annotated
@@ -18,8 +18,8 @@ def clean_data(
 )-> tuple[
     Annotated[pd.DataFrame, "x_train"],
     Annotated[pd.DataFrame, "x_test"],
-    Annotated[pd.DataSeries, "y_train"],
-    Annotated[pd.DataSeries, "y_test"],
+    Annotated[pd.Series, "y_train"],
+    Annotated[pd.Series, "y_test"],
 ]:
     """
     Data cleaning class which preprocesses the data and divide it into train and test data.
@@ -29,9 +29,9 @@ def clean_data(
         Tuple initalized above
     """
     try:
-        preprocess_strategy = DatapreprocessStrategy()
+        preprocess_strategy = DataPreprocessStrategy()
         data_cleaning = DataCleaning(data, preprocess_strategy)
-        preprocessed_data = data_cleaning.handel_data()
+        preprocessed_data = data_cleaning.handle_data()
 
         divide_strategy = DataDivideStrategy()
         data_cleaning = DataCleaning(preprocessed_data , divide_strategy)

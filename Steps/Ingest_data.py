@@ -12,23 +12,14 @@ class IngestData:
         Initalize the data ingestion class.
         """
         pass
-    def get_data(self) -> pd.DataFrame:
-        """
-        Returns an panda Data frame and load the data 
-        """
-        df = pd.read_csv("./Data/olist_customer_dataset.csv")
+    def get_data(self, data_path: str) -> pd.DataFrame:
+        df = pd.read_csv(data_path)
         return df
 @step
-def ingest_data()-> pd.DataFrame:
-    """
-    Args: 
-        None 
-    Returns: 
-        Pd.DataFrame
-    """
+def ingest_data(data_path: str) -> pd.DataFrame:
     try:
         ingester = IngestData()
-        df = ingester.get_data()
+        df = ingester.get_data(data_path)
         return df
     except Exception as e:
         logging.error(e)

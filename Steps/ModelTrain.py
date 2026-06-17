@@ -15,8 +15,10 @@ from zenml.client import Client
 
 from .config import ModelNameConfig
 
-experiment_traker = Client().active_stack.experiment_tracker
-@step(experiment_tracker=experiment_traker.name)
+experiment_tracker = Client().active_stack.experiment_tracker
+tracker_name = experiment_tracker.name if experiment_tracker else None
+
+@step(experiment_tracker=tracker_name)
 def train_model(
     x_train: pd.DataFrame,
     x_test: pd.DataFrame,
