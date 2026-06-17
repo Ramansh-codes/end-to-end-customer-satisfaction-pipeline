@@ -1,19 +1,61 @@
-# Python virtual environment
+# ============================================
+# PYTHON VIRTUAL ENVIRONMENT
+# ============================================
 venv/
+venv1/
 env/
 .venv/
 ENV/
 env.bak/
 venv.bak/
 
-# Python cache files
+# ============================================
+# PROJECT-SPECIFIC FOLDERS (NOT FOR GIT)
+# ============================================
+# Data files (large, sensitive)
+Data/
+data/
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.h5
+*.hdf5
+
+# Pipeline outputs
+Pipeline/
+pipelines/
+outputs/
+*.pipeline
+
+# Saved models (large binary files)
+Saved_models/
+models/
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.pb
+*.onnx
+*.pt
+*.pth
+
+# ============================================
+# PYTHON CACHE
+# ============================================
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
+*.pyc
+*.pyo
+*.pyd
 
-# Distribution / packaging
+# ============================================
+# DISTRIBUTION / PACKAGING
+# ============================================
 build/
 develop-eggs/
 dist/
@@ -30,7 +72,9 @@ wheels/
 .installed.cfg
 *.egg
 
-# Testing
+# ============================================
+# TESTING
+# ============================================
 .pytest_cache/
 .coverage
 htmlcov/
@@ -38,49 +82,82 @@ htmlcov/
 .mypy_cache/
 .dmypy.json
 dmypy.json
+*.cover
+.hypothesis/
+.pytest_cache/
 
-# IDE files
+# ============================================
+# IDE / EDITOR FILES
+# ============================================
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 .DS_Store
+*.iml
+.project
+.classpath
+.settings/
+*.code-workspace
 
-# Jupyter Notebooks
+# ============================================
+# JUPYTER NOTEBOOKS
+# ============================================
 .ipynb_checkpoints/
+*.ipynb
+.pynb_checkpoints/
 
-# Logs and databases
+# ============================================
+# LOGS AND DATABASES
+# ============================================
 *.log
 *.sqlite
+*.sqlite3
 *.db
+logs/
+log/
 
-# MLflow
-mlruns/
-mlflow.db
-
-# Data files
-*.csv
-*.xlsx
-*.parquet
-*.pkl
-*.pickle
-data/
-*.zip
-*.tar.gz
-
-# Environment variables
+# ============================================
+# ENVIRONMENT VARIABLES
+# ============================================
 .env
 .env.local
 .env.*.local
+*.env
 
-# OS files
+# ============================================
+# MLFLOW / EXPERIMENT TRACKING
+# ============================================
+mlruns/
+mlflow.db
+*.mlflow
+
+# ============================================
+# OS FILES
+# ============================================
 Thumbs.db
 .DS_Store
+.directory
+desktop.ini
 
-# Project specific
-*.pyc
-.pytest_cache/
-__pycache__/
-.vscode/
-.idea/
+# ============================================
+# TEMPORARY FILES
+# ============================================
+*.tmp
+*.temp
+*.bak
+*.backup
+tmp/
+temp/
+
+# ============================================
+# SECURITY / SENSITIVE FILES
+# ============================================
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+.ssh/
