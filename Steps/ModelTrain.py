@@ -23,7 +23,7 @@ def train_model(
     x_test: pd.DataFrame,
     y_train: pd.Series,
     y_test: pd.Series,
-    config: ModelNameConfig,
+    config: ModelNameConfig = ModelNameConfig(),
 )-> RegressorMixin:
     """
     Args:
